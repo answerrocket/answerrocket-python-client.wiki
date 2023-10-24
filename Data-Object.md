@@ -27,9 +27,10 @@ Executes a SQL query against the specified database connection.
 
 ```
 Parameters:
-  dataset_name: The name of the dataset.  A case-insensitive search is performed.
+  database_id: The UUID of the database connection.  This can obtained from the Max UI.
+  sql_query: The SQL query to execute against the database / schema.  Note that only SQL _queries_ will be run, and SQL _commands_ (like DROP DATABASE) are not allowed.
 
-Returns:  the UUID of the matching dataset, or None if not found.
+Returns:  returns an instance of the ExecuteSqlQueryResult object (see below for details).
 ```
 
 ## get_dataset_id()
