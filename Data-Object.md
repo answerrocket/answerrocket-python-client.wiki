@@ -19,11 +19,9 @@ dataset_id = data.get_dataset_id("pasta")
 
 ## execute_sql_query()
 
-## get_dataset_id()
+Executes a SQL query against the specified database connection.
 
-Gets a dataset ID by dataset name.  A case-insensitive search is performed on the datasets that the user has access to.
-
-```get_dataset_id(dataset_name: String!): UUID```
+`execute_sql_query(database_id: UUID, sql_query: str, row_limit: Optional[int]): ExecuteSqlQueryResult`
 
 ```
   Parameters:
@@ -32,6 +30,18 @@ Gets a dataset ID by dataset name.  A case-insensitive search is performed on th
   Returns:  the UUID of the matching dataset, or None if not found.
 ```
 
+## get_dataset_id()
+
+Gets a dataset ID by dataset name.  A case-insensitive search is performed on the datasets that the user has access to.
+
+`get_dataset_id(dataset_name: String!): UUID`
+
+```
+  Parameters:
+    dataset_name: The name of the dataset.  A case-insensitive search is performed.
+
+  Returns:  the UUID of the matching dataset, or None if not found.
+```
 
 ## get_domain_object()
 
