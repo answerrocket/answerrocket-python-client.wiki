@@ -32,7 +32,20 @@ Parameters:
   sql_query: The SQL query to execute against the database / schema.
     Note that only SQL _queries_ will be run, and SQL _commands_ (like DROP DATABASE) are not allowed.
 
+  row_limit: An optional row limit to be applied to the SQL results.
+
 Returns:  returns an instance of the ExecuteSqlQueryResult object (see below for details).
+
+Examples:
+
+execute_sql_query_result = ar.data.execute_sql_query("9c569fcb-d47f-46f0-ac87-0ea8ea6882a5", "SELECT * FROM transactions WHERE year = 2023", 100)
+
+if not execute_sql_query_result.success:
+    print(execute_sql_query_result.error)
+    print(execute_sql_query_result.code)
+else:
+    print(execute_sql_query_result.df)
+
 ```
 
 ## get_dataset_id()
