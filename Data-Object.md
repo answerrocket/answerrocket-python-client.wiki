@@ -23,7 +23,7 @@ dataset_id = data.get_dataset_id("pasta")
 
 Executes a SQL query against the specified database connection.
 
-`execute_sql_query(database_id: UUID, sql_query: str, row_limit: Optional[int]): ExecuteSqlQueryResult`
+`execute_sql_query(database_id: UUID, sql_query: str, row_limit: Optional[int]) -> ExecuteSqlQueryResult`
 
 ```
 Parameters:
@@ -62,7 +62,7 @@ Fields:
 
 Gets a dataset ID by dataset name.  A case-insensitive search is performed on the datasets that the user has access to.
 
-`get_dataset_id(dataset_name: String!): UUID`
+`get_dataset_id(dataset_name: String) -> Optional[UUID]`
 
 ```
 Parameters:
@@ -74,3 +74,26 @@ Returns:  the UUID of the matching dataset, or None if not found.
 ## get_domain_object()
 
 ## get_domain_object_by_name()
+
+Gets a domain object by name.
+
+`get_domain_object_name(dataset_id: UUID, rql_name: str) -> : DomainObjectResult`
+
+```
+Parameters:
+  dataset_id: The UUID of the dataset.  See the get_dataset_id() function.
+
+  rql_name: The RQL name of the domain object to retrieve.
+
+Returns:  returns an instance of the DomainObjectResult object (see below for details).
+
+Examples:
+
+domain_object_result = data.get_domain_object_by_name("15b083f9-9522-4a79-8b6a-af28d45f9402", "transactions.amount")
+
+if domain_object_result.success:
+    print(domain_object_result.domain_object)
+else:
+    print(domain_object_result.error)
+
+```
