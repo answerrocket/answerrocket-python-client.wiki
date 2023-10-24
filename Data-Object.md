@@ -1,12 +1,16 @@
 # Overview
-The `data` object provides access to a variety of data-related features, including executing SQL against a database connection, as well as obtaining information about a dataset and its domain model.  For example:
+The `data` object provides access to a variety of data-related features, including executing SQL against a database connection, as well as obtaining information about a dataset and its domain model.
+
+The following example creates an instance of the Max SDK, gets a reference to the `data` object, and call the `get_dataset_id()` function.
 
 ```
 from answer_rocket import AnswerRocketClient
 
 ar = AnswerRocketClient()
 
-dataset_id = ar.get_dataset_id("pasta")
+data = ar.data
+
+dataset_id = data.get_dataset_id("pasta")
 ```
 
 # Functions
