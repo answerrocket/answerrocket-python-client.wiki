@@ -5,3 +5,5 @@ Welcome to the answerrocket-python-client wiki!
 [Output Builder](https://github.com/answerrocket/answerrocket-python-client/wiki/Output-Builder)
 
 [Data Object](https://github.com/answerrocket/answerrocket-python-client/wiki/Data-Object)
+
+[Python GraphQL Schema](https://github.com/answerrocket/answerrocket-python-client/wiki/Python-GraphQL-Schema)
