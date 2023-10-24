@@ -7,6 +7,18 @@ The `data` object provides access to a variety of data-related features, includi
 
 ## getDatasetId()
 
+Gets a dataset ID by dataset name.  A case-insensitive search is performed on the datasets that the user has access to.
+
+```getDatasetId(datasetName: String!): UUID```
+
+```
+  Parameters:
+    datasetName: The name of the dataset.  A case-insensitive search is performed.
+
+  Returns:  the UUID of the matching dataset.  Null if not found.
+```
+
+
 ## getDomainObject()
 
 ## getDomainObjectByName()
