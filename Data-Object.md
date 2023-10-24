@@ -51,11 +51,11 @@ else:
 ### ExecuteSqlQueryResult object
 
 ```
-  Fields:
-    success: A boolean indicating if the query was successful
-    code: An optional integer error code
-    error: An optional string error message
-    df: A Pandas data frame containing the results of the query (or None if an error occurred).
+Fields:
+  success: A boolean indicating if the query was successful
+  code: An optional integer error code
+  error: An optional string error message
+  df: A Pandas data frame containing the results of the query (or None if an error occurred).
 ```
 
 ## get_dataset_id()
