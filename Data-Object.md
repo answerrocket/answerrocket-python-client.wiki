@@ -28,6 +28,7 @@ Executes a SQL query against the specified database connection.
 ```
 Parameters:
   database_id: The UUID of the database connection.  This can obtained from the Max UI.
+
   sql_query: The SQL query to execute against the database / schema.
     Note that only SQL _queries_ will be run, and SQL _commands_ (like DROP DATABASE) are not allowed.
 
