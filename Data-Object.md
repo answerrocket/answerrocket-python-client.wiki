@@ -1,6 +1,8 @@
 # Overview
 The `data` object provides access to a variety of data-related features, including executing SQL against a database connection, as well as obtaining information about a dataset and its domain model.
 
+If multiple datasets have the same name and are accessible to the current user, then the first one will be returned.
+
 The following example creates an instance of the Max SDK, gets a reference to the `data` object, and calls the `get_dataset_id()` function.
 
 ```
