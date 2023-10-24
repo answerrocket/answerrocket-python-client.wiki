@@ -1,11 +1,19 @@
 # Overview
-The `data` object provides access to a variety of data-related features, including executing SQL against a database connection, as well as obtaining information about a dataset and its domain model.
+The `data` object provides access to a variety of data-related features, including executing SQL against a database connection, as well as obtaining information about a dataset and its domain model.  For example:
+
+```
+from answer_rocket import AnswerRocketClient
+
+ar = AnswerRocketClient()
+
+dataset_id = ar.get_dataset_id("pasta")
+```
 
 # Functions
 
-## executeSqlQuery()
+## execute_sql_query()
 
-## getDatasetId()
+## get_dataset_id()
 
 Gets a dataset ID by dataset name.  A case-insensitive search is performed on the datasets that the user has access to.
 
@@ -19,6 +27,6 @@ Gets a dataset ID by dataset name.  A case-insensitive search is performed on th
 ```
 
 
-## getDomainObject()
+## get_domain_object()
 
-## getDomainObjectByName()
+## get_domain_object_by_name()
