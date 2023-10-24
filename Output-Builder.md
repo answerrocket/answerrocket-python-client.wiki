@@ -22,37 +22,35 @@ It is also important to note that when testing these methods locally, no updates
 
 ### Add a Simple Block With HTML Content
 
-`
-# Init AnswerRocket Client
-arc = AnswerRocketClient(url='https://your-answerrocket-instance.com', token='<your_api_token>')
+`# Init AnswerRocket Client`
+`arc = AnswerRocketClient(url='https://your-answerrocket-instance.com', token='<your_api_token>')`
 
-# Start a new block (With only a title for now)
-arc.output.add_block(title='My HTML Block')
+`# Start a new block (With only a title for now)`
+`arc.output.add_block(title='My HTML Block')`
 
-# Use your favorite XML library to construct an HTML payload
-variables =  E.Variables()
-html_content = "<b>TEST CONTENT!</b><small>Small content</small>"
-html_body = E.Box(E.HTMLIFrame(FS(html_content), height="auto"))
-data = E.data()
-app = E.App(
-    variables,
-    data,
-    E.Body(
-        E.HorizontalSpacer(height="10px"),
-        html_body,
-    ),
-    key="chart_and_insights",
-)
+`# Use your favorite XML library to construct an HTML payload`
+`variables =  E.Variables()`
+`html_content = "<b>TEST CONTENT!</b><small>Small content</small>"`
+`html_body = E.Box(E.HTMLIFrame(FS(html_content), height="auto"))`
+`data = E.data()`
+`app = E.App(`
+    `variables,`
+    `data,`
+    `E.Body(`
+        `E.HorizontalSpacer(height="10px"),`
+        `html_body,`
+    `),`
+    `key="chart_and_insights",`
+`)`
 
-# XML payload must be converted to a string
-app = ET.tostring(app, encoding="unicode")
+`# XML payload must be converted to a string`
+`app = ET.tostring(app, encoding="unicode")`
 
-# Update the current block with the new content and send the update to the client
-arc.output.update_block(xml=app)
+`# Update the current block with the new content and send the update to the client`
+`arc.output.update_block(xml=app)`
 
-# Close the current block
-arc.output.end_block()
+`# Close the current block`
+`arc.output.end_block()`
 
-# Return the entire constructed payload
-return arc.output.current_output
-`
+`# Return the entire constructed payload`
+`return arc.output.current_output`
