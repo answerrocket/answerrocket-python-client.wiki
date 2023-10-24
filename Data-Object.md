@@ -21,13 +21,13 @@ dataset_id = data.get_dataset_id("pasta")
 
 Gets a dataset ID by dataset name.  A case-insensitive search is performed on the datasets that the user has access to.
 
-```getDatasetId(datasetName: String!): UUID```
+```get_dataset_id(dataset_name: String!): UUID```
 
 ```
   Parameters:
-    datasetName: The name of the dataset.  A case-insensitive search is performed.
+    dataset_name: The name of the dataset.  A case-insensitive search is performed.
 
-  Returns:  the UUID of the matching dataset.  Null if not found.
+  Returns:  the UUID of the matching dataset, or None if not found.
 ```
 
 
