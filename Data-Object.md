@@ -89,7 +89,9 @@ Returns:  returns an instance of the DomainObjectResult object (see below for de
 
 Examples:
 
-domain_object_result = data.get_domain_object_by_name("15b083f9-9522-4a79-8b6a-af28d45f9402", "transactions.amount")
+dataset_id = get_dataset_id("sales")
+
+domain_object_result = data.get_domain_object_by_name(dataset_id, "transactions.amount")
 
 if domain_object_result.success:
     print(domain_object_result.domain_object)
