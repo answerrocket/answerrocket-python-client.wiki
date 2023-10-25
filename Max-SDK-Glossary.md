@@ -14,6 +14,6 @@ group by region
 
 ## RQL Name
 
-A _RQL name_ is a string used to identify a particular domain object.  RQL uses _dot notation_` to identify domain attributes contained by a particular domain entity.  For example, `transactions.amount` designates the `amount` metric attribute on the `transactions` domain entity.
+A _RQL name_ is a string used to identify a particular domain object.  RQL uses _dot notation_ to identify domain attributes contained by a particular domain entity.  For example, `transactions.amount` designates the `amount` metric attribute on the `transactions` domain entity.
 
 Dot notation is not used for calculated metrics.  For example, the `net_sales` calculated metric stands on its own since it can perform computations on domain objects _across_ domain entities.
