@@ -107,5 +107,5 @@ Fields:
   success: A boolean indicating if the query was successful
   code: An optional integer error code
   error: An optional string error message
-  domain_object: The domain object retrieved (or None if not found).
+  domain_object: The domain object retrieved (or None if not found)
 ```
