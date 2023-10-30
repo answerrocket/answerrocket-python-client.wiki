@@ -37,6 +37,8 @@ The path of the artifact, relative to where the skill manifest is defined.
 
 For example:  `myconfig/greeting.html`
 
+The artifact path is what gets passed into the SDK's `get_artifact()` function.
+
 ### name field
 
-The name of the artifact.  This name gets displayed in Skill Studio in the copilot skill's list of artifacts, and is also what gets passed into the SDK's `get_artifact()` function.
+The name of the artifact.  This name gets displayed in Skill Studio in the copilot skill's list of artifacts.
