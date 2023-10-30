@@ -76,7 +76,22 @@ Defines the _type_ of parameter.  Multiple parameters can be added to a copilot 
 
 ### name field
 
+The name of the parameter, used as a default when naming the parameter in a copilot.
+
 ### description field
+
+The description of parameter.  This gets sent to the LLM, and can be overridden when configuring the parameter for a copilot.
 
 ### parameterInfo field
 
+A JSON object containing additional information for the parameter.  The field defined depend on the type of parameter.  For example:
+
+```
+"parameterInfo" : {
+  "is_multi": true,
+  "constrained_values": [],
+  "is_required": true,
+  "is_hidden": false,
+  "default_value": null
+}
+```
