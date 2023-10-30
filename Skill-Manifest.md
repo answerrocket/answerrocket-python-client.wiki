@@ -19,3 +19,21 @@ The skill manifest currently contains the following fields
 * defaultLLMDescription
 * defaultParameters
 
+These are discussed in more detail below.
+
+## artifacts field
+
+The `artifacts` field is a list of optional artifacts that can be published by the skill, and later configured at runtime in Skill Studio.
+
+Each list item is an object with the following fields:
+
+* artifactPath
+* name
+* artifactType
+
+### artifactPath field
+
+The path of the artifact, relative to where the skill manifest is defined.
+
+For example:  `myconfig/greeting.html`
+
