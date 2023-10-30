@@ -42,3 +42,11 @@ The artifact path is what gets passed into the SDK's `get_artifact()` function.
 ### name field
 
 The name of the artifact.  This name gets displayed in Skill Studio in the copilot skill's list of artifacts.
+
+### artifactType field
+
+The type of artifact.  Currently, must be one of the following (case-sensitivity is important):
+
+* json
+* text
+* yaml
