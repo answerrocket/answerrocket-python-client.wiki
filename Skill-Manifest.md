@@ -50,3 +50,11 @@ The type of artifact.  Currently, must be one of the following (case-sensitivity
 * json
 * text
 * yaml
+
+## defaultDescription field
+
+The default description of the skill displayed to users in _chat_.  The description can be overwridden when configuring the skill as part of a copilot.
+
+## defaultLLMDescription field
+
+The default description of the skill sent to the LLM.  The LLM description can be overwridden when configuring the skill as part of a copilot.
