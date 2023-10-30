@@ -72,6 +72,8 @@ Each list item is an object with the following fields:
 
 ### parameterKey field
 
+Defines the _type_ of parameter.  Multiple parameters can be added to a copilot of the same parameter type (e.g. a filter parameter type use as a _brand_ filter, and another filter parameter type used as a _category_ filter).
+
 ### name field
 
 ### description field
