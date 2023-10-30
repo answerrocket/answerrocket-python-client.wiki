@@ -58,3 +58,23 @@ The default description of the skill displayed to users in _chat_.  The descript
 ## defaultLLMDescription field
 
 The default description of the skill sent to the LLM.  The LLM description can be overwridden when configuring the skill as part of a copilot.
+
+## defaultParameters field
+
+A list of parameters defined as defaults for the skill.  These can be overridden when configuring the skill as part of a copilot.
+
+Each list item is an object with the following fields:
+
+* parameterKey
+* name
+* description
+* parameterInfo
+
+### parameterKey field
+
+### name field
+
+### description field
+
+### parameterInfo field
+
