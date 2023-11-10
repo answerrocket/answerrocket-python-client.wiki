@@ -38,7 +38,7 @@ Returns:  returns an instance of the ExecuteSqlQueryResult object (see below for
 
 Examples:
 
-execute_sql_query_result = ar.data.execute_sql_query("9c569fcb-d47f-46f0-ac87-0ea8ea6882a5", "SELECT * FROM transactions WHERE year = 2023", 100)
+execute_sql_query_result = max.data.execute_sql_query("9c569fcb-d47f-46f0-ac87-0ea8ea6882a5", "SELECT * FROM transactions WHERE year = 2023", 100)
 
 if not execute_sql_query_result.success:
     print(execute_sql_query_result.error)
