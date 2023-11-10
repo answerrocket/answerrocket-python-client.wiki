@@ -10,9 +10,9 @@ The following example creates an instance of the Max SDK, gets a reference to th
 ```
 from answer_rocket import AnswerRocketClient
 
-ar = AnswerRocketClient()
+max = AnswerRocketClient()
 
-data = ar.data
+data = max.data
 
 dataset_id = data.get_dataset_id("pasta")
 ```
