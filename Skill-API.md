@@ -1,5 +1,5 @@
 ## Overview
-The Skill module can be used to interact with AnswerRocket skills. A skill is a piece of executable code that performs an analysis job and returns results in the form of text and/or visuals. Some skills come with AnswerRocket by default, but other skills can be written by users (this module can interact with either kind).
+The Skill module can be used to interact with AnswerRocket skills. A skill is a piece of executable code that performs an analysis job and returns results in the form of text and/or visuals.
 
 ## Methods
 
