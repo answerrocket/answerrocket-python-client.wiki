@@ -1,0 +1,30 @@
+## Overview
+The Chat module can create and interact with chat threads on the Max app. Chat threads are tied to a particular user and copilot. It is important to note that the actions you perform on chat threads using the API will also be reflected in the UI when you open the application (e.g. if you create a new thread with the API, that new thread will also show up under your user for whichever copilot you specified in the Max web app)
+
+## Methods
+`get_threads(copilot_id, start_date (optional), end_date (optional))`
+
+`get_entries(thread_id, offset_index (optional), limit (optional))`
+
+`ask_question(copilot_id, question, thread_id (optional))`
+
+## Examples
+
+```python
+
+# Init AnswerRocket Client
+arc = AnswerRocketClient(url='https://your-answerrocket-instance.com', token='<your_api_token>')
+
+# get all the threads for the specified copilot
+arc.chat.get_threads('<your_copilot_uuid>')
+
+# get all the entries for the first thread in the list
+entries = arc.chat.get_entries(threads[0].get('_id'))
+
+# ask a question (create a new thread)
+response_a = arc.chat.ask_question('<your_copilot_uuid>', 'What is the total sales for 2022?')
+
+# ask a followup question using the thread created from the first question
+response_b = arc.chat.ask_question('<your_copilot_uuid>', 'Now for 2021?', response_a.get('threadId'))
+
+```
