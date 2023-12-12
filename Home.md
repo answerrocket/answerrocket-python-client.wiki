@@ -6,6 +6,8 @@ Welcome to the answerrocket-python-client wiki!
 
 [Skill Module](https://github.com/answerrocket/answerrocket-python-client/wiki/Skill-API)
 
+[Chat Module](https://github.com/answerrocket/answerrocket-python-client/wiki/Chat-API)
+
 [Output Builder](https://github.com/answerrocket/answerrocket-python-client/wiki/Output-Builder)
 
 [Data Object](https://github.com/answerrocket/answerrocket-python-client/wiki/Data-Object)
