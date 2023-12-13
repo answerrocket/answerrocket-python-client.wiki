@@ -23,7 +23,7 @@ dataset_id = data.get_dataset_id("pasta")
 
 Executes a SQL query against the specified database connection.
 
-`execute_sql_query(database_id: UUID, sql_query: str, row_limit: Optional[int]) -> ExecuteSqlQueryResult`
+`execute_sql_query(database_id: UUID, sql_query: str, row_limit: Optional[int] = None) -> ExecuteSqlQueryResult`
 
 ```
 Parameters:
@@ -56,6 +56,46 @@ Fields:
   code: An optional integer error code
   error: An optional string error message
   df: A Pandas data frame containing the results of the query (or None if an error occurred).
+```
+## execute_rql_query()
+
+Executes a RQL (Rocket Query Language) query against the specified dataset.
+
+`execute_rql_query(dataset_id: UUID, rql_query: str, row_limit: Optional[int] = None) -> ExecuteRqlQueryResult`
+
+```
+Parameters:
+  dataset_id: The UUID of the dataset.  This can obtained from the Max UI.
+
+  rql_query: The RQL query to execute against the dataset.
+
+  row_limit: An optional row limit to be applied to the generated SQL.
+
+Returns:  returns an instance of the ExecuteRqlQueryResult object (see below for details).
+
+Examples:
+
+execute_rql_query_result = max.data.execute_rql_query("2405863e-b87b-4cca-abbc-e8d740b7d84d", "@out sales.amount GROUP BY date.year")
+
+if not execute_rql_query_result.success:
+    print(execute_rql_query_result.error)
+    print(execute_rql_query_result.code)
+else:
+    print(execute_rql_query_result.df)
+
+    rql_script_response = execute_rql_query_result.rql_script_response
+
+    print(rql_script_response["sql"])
+```
+
+### ExecuteRqlQueryResult object
+
+```
+Fields:
+  success: A boolean indicating if the query was successful
+  code: An optional integer error code
+  error: An optional string error message
+  rql_script_response: The RQL script response, which includes the generated SQL
 ```
 
 ## get_dataset_id()
