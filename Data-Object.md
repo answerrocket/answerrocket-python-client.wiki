@@ -34,6 +34,8 @@ Parameters:
 
   row_limit: An optional row limit to be applied to the SQL results.
 
+  copilot_id: An optional copilot UUID that will broaden access to the specified database.
+
 Returns:  returns an instance of the ExecuteSqlQueryResult object (see below for details).
 
 Examples:
@@ -70,6 +72,8 @@ Parameters:
   rql_query: The RQL query to execute against the dataset.
 
   row_limit: An optional row limit to be applied to the generated SQL.
+
+  copilot_id: An optional copilot UUID that will broaden access to the specified dataset.
 
 Returns:  returns an instance of the ExecuteRqlQueryResult object (see below for details).
 
