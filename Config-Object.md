@@ -17,7 +17,7 @@ max_copilot_skill = max.config.get_copilot_skill()
 
 ## get_copilot_skill()
 
-Gets the copilot skill.  Parameter are not needed, since the Max SDK always runs in the context of a copilot skill.
+Gets the copilot skill.  Parameters are not needed, since the Max SDK always runs in the context of a copilot skill.
 
 `get_copilot_skill() -> MaxCopilotSkill`
 
