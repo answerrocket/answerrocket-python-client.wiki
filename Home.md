@@ -12,6 +12,8 @@ Welcome to the answerrocket-python-client wiki!
 
 [Data Object](https://github.com/answerrocket/answerrocket-python-client/wiki/Data-Object)
 
+[Config Object](https://github.com/answerrocket/answerrocket-python-client/wiki/Config-Object)
+
 [Python GraphQL Schema](https://github.com/answerrocket/answerrocket-python-client/wiki/Python-GraphQL-Schema)
 
 [Glossary](https://github.com/answerrocket/answerrocket-python-client/wiki/Max-SDK-Glossary)
