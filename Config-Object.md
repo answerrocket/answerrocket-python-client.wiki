@@ -1,5 +1,3 @@
-# === UNDER CONSTRUCTION ===
-
 # Overview
 The `config` object provides access to a variety of configuration-related features, including getting information about a copilot skill, updating skill chat questions, etc.
 
@@ -94,4 +92,21 @@ expected_completion_response = "SELECT SUM(sales) FROM transactions WHERE {{this
 response = update_copilot_skill_chat_question(
   uuid.UUID("bc8168c4-1e5b-425a-8117-22999bca360f"),
   question, expected_completion_response)
+```
+
+## delete_copilot_skill_chat_question(copilot_skill_chat_question_id: UUID): MaxMutationResponse
+
+Deletes a chat question for the current copilot skill.
+
+`delete_copilot_skill_chat_question() -> MaxMutationResponse `
+
+```
+Parameters:
+  copilot_skill_chat_question_id: The UUID of the chat question
+
+Returns:  returns an instance of the MaxMutationResponse object.
+
+Examples:
+
+response = delete_copilot_skill_chat_question(uuid.UUID("bc8168c4-1e5b-425a-8117-22999bca360f")
 ```
