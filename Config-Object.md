@@ -57,8 +57,8 @@ Create a chat question for the current copilot skill.
 
 ```
 Parameters:
-  question: str
-  expected_completion_response: str
+  question: The question to submit to GPT
+  expected_completion_response: The expected completion response from GPT
 
 Returns:  returns an instance of the CreateMaxCopilotSkillChatQuestionResponse object.
 
@@ -70,4 +70,28 @@ expected_completion_response = "SELECT SUM(sales) FROM transactions WHERE {{last
 response = max.config.create_copilot_skill_chat_question(question, expected_completion_response)
 
 print(response.copilot_skill_chat_question_id)
+```
+
+## update_copilot_skill_chat_question(copilot_skill_chat_question_id: UUID, question: str, expected_completion_response: str): MaxMutationResponse
+
+Updates a chat question for the current copilot skill.
+
+`update_copilot_skill_chat_question() -> MaxMutationResponse `
+
+```
+Parameters:
+  copilot_skill_chat_question_id: The UUID of the chat question
+  question: The question to submit to GPT
+  expected_completion_response: The expected completion response from GPT
+
+Returns:  returns an instance of the MaxMutationResponse object.
+
+Examples:
+
+question = "What were sales this year?"
+expected_completion_response = "SELECT SUM(sales) FROM transactions WHERE {{this_year}}"
+
+response = update_copilot_skill_chat_question(
+  uuid.UUID("bc8168c4-1e5b-425a-8117-22999bca360f"),
+  question, expected_completion_response)
 ```
