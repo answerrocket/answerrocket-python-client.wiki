@@ -28,3 +28,19 @@ response_a = arc.chat.ask_question('<your_copilot_uuid>', 'What is the total sal
 response_b = arc.chat.ask_question('<your_copilot_uuid>', 'Now for 2021?', response_a.get('threadId'))
 
 ```
+## Dry Runs and Cache Skipping
+
+```python
+
+# If you want to skip the cache (and thus get a fresh answer), use the skip_report_cache field
+fresh_answer = arc.chat.ask_question('<your_copilot_uuid>', 'Sales for 2021?', response_a.get('threadId'), skip_report_cache=True)
+
+# You can have the system determine the right skills to run, but skip actually running them using SKIP_SKILL_EXEC
+dry_run = arc.chat.ask_question('<your_copilot_uuid>', 'Sales for 2021?', response_a.get('threadId'), dry_run_type='SKIP_SKILL_EXEC')
+
+# Alternatively, you can have the system run skills but skip the final natural language generation using SKIP_SKILL_NLG
+no_nlg = arc.chat.ask_question('<your_copilot_uuid>', 'Sales for 2021?', response_a.get('threadId'), dry_run_type='SKIP_SKILL_NLG')
+ 
+
+``` 
+
