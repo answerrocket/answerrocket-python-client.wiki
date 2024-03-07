@@ -6,7 +6,7 @@ The Chat module can create and interact with chat threads on the Max app. Chat t
 
 `get_entries(thread_id, offset_index (optional), limit (optional))`
 
-`ask_question(copilot_id, question, thread_id (optional))`
+`ask_question(copilot_id, question, thread_id (optional), skip_report_cache (optional), dry_run_type (optional))`
 
 ## Examples
 
