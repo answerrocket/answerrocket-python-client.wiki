@@ -134,7 +134,7 @@ response = max.config.create_copilot_question("Sales by month", hint="here is a 
 print(response.copilot_question_id)
 ```
 
-## update_copilot_question(question: str, expected_completion_response: str): CreateMaxCopilotSkillChatQuestionResponse
+## update_copilot_question(question: str, expected_completion_response: str): MaxMutationResponse
 
 Update a chat question for the current copilot skill.
 
