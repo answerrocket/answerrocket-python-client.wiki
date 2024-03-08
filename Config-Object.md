@@ -110,3 +110,66 @@ Examples:
 
 response = delete_copilot_skill_chat_question(uuid.UUID("bc8168c4-1e5b-425a-8117-22999bca360f")
 ```
+
+## create_copilot_question(nl: str, skill_id: UUID | None, hint: str | None, parameters: dict | None): CreateMaxCopilotQuestionResponse
+
+Create a chat question for the current copilot skill.
+
+`create_copilot_skill_chat_question() -> CreateMaxCopilotQuestionResponse `
+
+```
+Parameters:
+  nl: Natural language for the question
+  skill_id: The ID of the skill
+  hint: hint for question
+  parameters: parameters for question
+  
+
+Returns:  returns an instance of the CreateMaxCopilotQuestionResponse object.
+
+Examples:
+
+response = max.config.create_copilot_question("Sales by month", hint="here is a hint", parameters: {"metric": "sales"})
+
+print(response.copilot_question_id)
+```
+
+## update_copilot_question(question: str, expected_completion_response: str): CreateMaxCopilotSkillChatQuestionResponse
+
+Update a chat question for the current copilot skill.
+
+`update_copilot_question() -> MaxMutationResponse `
+
+```
+Parameters:
+  nl (str | None): Natural language for the question
+  skill_id (UUID | None): The ID of the skill
+  hint (str | None): hint for question
+  parameters (dict | None): parameters for question
+  
+
+Returns:  returns an instance of the MaxMutationResponse object.
+
+Examples:
+
+response = max.config.update_copilot_question(nl="Sales by month", hint="here is a hint", parameters: {"metric": "sales"})
+
+print(response)
+```
+
+## delete_copilot_question(copilot_question_id: UUID): MaxMutationResponse
+
+Deletes a chat question for the current copilot skill.
+
+`delete_chat_question() -> MaxMutationResponse `
+
+```
+Parameters:
+  copilot_question_id: The UUID of the question
+
+Returns:  returns an instance of the MaxMutationResponse object.
+
+Examples:
+
+response = delete_copilot_question(uuid.UUID("bc8168c4-1e5b-425a-8117-22999bca360f")
+```
