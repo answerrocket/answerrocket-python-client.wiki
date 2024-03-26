@@ -9,6 +9,13 @@ The Chat module can create and interact with chat threads on the Max app. Chat t
 `ask_question(copilot_id, question, thread_id (optional), skip_report_cache (optional), dry_run_type (optional))`
 
 `evaluate_entry(entry_id)`
+Runs and fetches the evaluation for a given entry. Returns a ChatEntryEvaluation object with schema:
+{
+success: a Boolean representing whether the evaluation was successfully updated in MongoDB
+eval_result: a Boolean representing whether the given entry passed or failed the evaluation
+explanation: a String explanation of why the given entry passed or failed the evaluation
+correct_function: a String denoting the "expected" skill/function that should have been chosen in the given entry... as determined by the LLM running the evaluation
+}
 
 ## Examples
 
