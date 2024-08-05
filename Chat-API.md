@@ -6,7 +6,7 @@ The Chat module can create and interact with chat threads on the Max app. Chat t
 
 `get_entries(thread_id, offset_index (optional), limit (optional))`
 
-`ask_question(copilot_id, question, thread_id (optional), skip_report_cache (optional), dry_run_type (optional))`
+`ask_question(copilot_id, question, thread_id (optional), skip_report_cache (optional), dry_run_type (optional), model_overrides (optional), indicated_skills (optional), history (optional))`
 
 `evaluate_entry(entry_id, evals)`
 Runs and fetches the evaluation suite for a given entry. Takes as input an entry id and a list of strings containing the names of which evaluations to run.
