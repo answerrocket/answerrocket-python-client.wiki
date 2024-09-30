@@ -21,7 +21,7 @@ dataset_id = data.get_dataset_id("pasta")
 
 Executes a SQL query against the specified database connection.
 
-`execute_sql_query(database_id: UUID, sql_query: str, row_limit: Optional[int] = None) -> ExecuteSqlQueryResult`
+`execute_sql_query(database_id: UUID, sql_query: str, row_limit: Optional[int] = None, copilot_id: Optional[UUID] = None, copilot_skill_id: Optional[UUID] = None) -> ExecuteSqlQueryResult`
 
 ```
 Parameters:
@@ -32,7 +32,9 @@ Parameters:
 
   row_limit: An optional row limit to be applied to the SQL results.
 
-  copilot_id: An optional copilot UUID that will broaden access to the specified database.
+  copilot_id: An optional copilot UUID that broadens access to the specified database.  If the user has access to the copilot, then they do not need direct access to the database in order to execute the SQL query.
+
+  copilot_skill_id: An optional copilot skill UUID that broadens access to the specified database.  If the user has access to the copilot skill, then they do not need direct access to the database in order to execute the SQL query.
 
 Returns:  returns an instance of the ExecuteSqlQueryResult object (see below for details).
 
