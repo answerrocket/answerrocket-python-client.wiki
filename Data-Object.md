@@ -151,3 +151,31 @@ Fields:
   error: An optional string error message
   domain_object: The domain object retrieved (or None if not found)
 ```
+
+## reload_dataset()
+
+Reloads a dataset, which includes generating dimension value files.
+
+`reload_dataset(self, dataset_id: Optional[UUID] = None, database_id: Optional[UUID] = None, table_names: Optional[List[str]] = None) -> MaxMutationResponse:`
+
+```
+Parameters:
+  dataset_id: The UUID of the dataset.  Can be None if databaseId is specified.
+
+  database_id: The UUID of the database.  If specified, then all datasets for the database will be reloaded.
+
+  tables_names: An optional list of table names to reload.  If not specified, then all tables for the dataset will be processed.
+
+Returns:  returns a MaxMutationResponse object.
+
+Examples:
+
+dataset_id = get_dataset_id("sales")
+
+response = data.reload_dataset(dataset_id)
+
+if domain_object_result.success:
+    print("Dataset was reloaded")
+else:
+    print("Error reloading dataset: " + response.error)
+```
