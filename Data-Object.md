@@ -124,12 +124,38 @@ Gets a dataset by dataset ID.
 ```
 Parameters:
   dataset_id: The UUID of the dataset.
+
   copilot_id: An optional copilot UUID that broadens access to the specified dataset.  If the user has access to the copilot, then they do not need direct access to the dataset.
 
 Returns:  a MaxDataset object, or None if not found.
 ```
 
 ## get_domain_object()
+
+Gets a domain object by ID.
+
+`get_domain_object(dataset_id: UUID, domain_object_id: str) -> DomainObjectResult`
+
+```
+Parameters:
+  dataset_id: The UUID of the dataset.  See the get_dataset_id() function.
+
+  domain_object_id: The string ID of the domain object.
+
+Returns:  returns an instance of the DomainObjectResult object (see below for details).
+
+Examples:
+
+dataset_id = get_dataset_id("sales")
+
+domain_object_result = data.get_domain_object(dataset_id, "fact_sales__sales_amount")
+
+if domain_object_result.success:
+    print(domain_object_result.domain_object)
+else:
+    print(domain_object_result.error)
+
+```
 
 ## get_domain_object_by_name()
 
@@ -155,7 +181,6 @@ if domain_object_result.success:
     print(domain_object_result.domain_object)
 else:
     print(domain_object_result.error)
-
 ```
 
 ### DomainObjectResult object
