@@ -38,7 +38,7 @@ Gets the copilot skill currently in context.
 
 ```
 Parameters:
-  use_published_version: If True, gets the published version of the copilot (the default).  If False, gets the working version of the copilot.
+  use_published_version: If True, gets the skill for published version of the copilot (the default).  If False, gets the skill for the working version of the copilot.
 
 Returns:  returns an instance of the MaxCopilotSkill object.
 
