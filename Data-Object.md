@@ -174,7 +174,7 @@ dataset_id = get_dataset_id("sales")
 
 response = data.reload_dataset(dataset_id)
 
-if domain_object_result.success:
+if response.success:
     print("Dataset was reloaded")
 else:
     print("Error reloading dataset: " + response.error)
