@@ -115,6 +115,20 @@ Parameters:
 Returns:  the UUID of the matching dataset, or None if not found.
 ```
 
+## get_dataset()
+
+Gets a dataset by dataset ID.
+
+`get_dataset_id(dataset_id: UUID, copilot_id: Optional[UUID] = None) -> Optional[MaxDataset]`
+
+```
+Parameters:
+  dataset_id: The UUID of the dataset.
+  copilot_id: An optional copilot UUID that broadens access to the specified dataset.  If the user has access to the copilot, then they do not need direct access to the dataset.
+
+Returns:  a MaxDataset object, or None if not found.
+```
+
 ## get_domain_object()
 
 ## get_domain_object_by_name()
