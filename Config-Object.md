@@ -17,11 +17,11 @@ max_copilot_skill = max.config.get_copilot_skill()
 
 Gets the copilot.  Parameters are not needed, since the Max SDK always runs in the context of a copilot.
 
-`get_copilot(use_published_version: bool = True) -> MaxCopilot`
+`get_copilot() -> MaxCopilot`
 
 ```
 Parameters:
-  use_published_version: If `True`, gets the published version of the copilot (the default).  If `False`, gets the working version of the copilot.
+  use_published_version: If True, gets the published version of the copilot (the default).  If False, gets the working version of the copilot.
 
 Returns:  returns an instance of the MaxCopilot object.
 
