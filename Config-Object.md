@@ -15,7 +15,7 @@ max_copilot_skill = max.config.get_copilot_skill()
 
 ## get_copilot(use_published_version: bool = True)
 
-Gets the copilot.  Parameters are not needed, since the Max SDK always runs in the context of a copilot.
+Gets the copilot currently in context.
 
 `get_copilot() -> MaxCopilot`
 
@@ -30,15 +30,15 @@ Examples:
 max_copilot = max.config.get_copilot()
 ```
 
-## get_copilot_skill()
+## get_copilot_skill(use_published_version: bool = True)
 
-Gets the copilot skill.  Parameters are not needed, since the Max SDK always runs in the context of a copilot skill.
+Gets the copilot skill currently in context.
 
 `get_copilot_skill() -> MaxCopilotSkill`
 
 ```
 Parameters:
-  None
+  use_published_version: If True, gets the published version of the copilot (the default).  If False, gets the working version of the copilot.
 
 Returns:  returns an instance of the MaxCopilotSkill object.
 
