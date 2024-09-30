@@ -13,11 +13,11 @@ max_copilot_skill = max.config.get_copilot_skill()
 
 # Functions
 
-## get_copilot(use_published_version: bool = True)
+## get_copilot()
 
 Gets the copilot currently in context.
 
-`get_copilot() -> MaxCopilot`
+`get_copilot(use_published_version: bool = True) -> MaxCopilot`
 
 ```
 Parameters:
@@ -30,11 +30,11 @@ Examples:
 max_copilot = max.config.get_copilot()
 ```
 
-## get_copilot_skill(use_published_version: bool = True)
+## get_copilot_skill()
 
 Gets the copilot skill currently in context.
 
-`get_copilot_skill() -> MaxCopilotSkill`
+`get_copilot_skill(use_published_version: bool = True) -> MaxCopilotSkill`
 
 ```
 Parameters:
@@ -47,11 +47,11 @@ Examples:
 max_copilot_skill = max.config.get_copilot_skill()
 ```
 
-## create_copilot_skill_chat_question(question: str, expected_completion_response: str): CreateMaxCopilotSkillChatQuestionResponse
+## create_copilot_skill_chat_question()
 
 Create a chat question for the current copilot skill.
 
-`create_copilot_skill_chat_question() -> CreateMaxCopilotSkillChatQuestionResponse `
+`create_copilot_skill_chat_question(question: str, expected_completion_response: str) -> CreateMaxCopilotSkillChatQuestionResponse `
 
 ```
 Parameters:
@@ -70,11 +70,11 @@ response = max.config.create_copilot_skill_chat_question(question, expected_comp
 print(response.copilot_skill_chat_question_id)
 ```
 
-## update_copilot_skill_chat_question(copilot_skill_chat_question_id: UUID, question: str, expected_completion_response: str): MaxMutationResponse
+## update_copilot_skill_chat_question()
 
 Updates a chat question for the current copilot skill.
 
-`update_copilot_skill_chat_question() -> MaxMutationResponse`
+`update_copilot_skill_chat_question(copilot_skill_chat_question_id: UUID, question: str, expected_completion_response: str) -> MaxMutationResponse`
 
 ```
 Parameters:
@@ -94,11 +94,11 @@ response = update_copilot_skill_chat_question(
   question, expected_completion_response)
 ```
 
-## delete_copilot_skill_chat_question(copilot_skill_chat_question_id: UUID): MaxMutationResponse
+## delete_copilot_skill_chat_question()
 
 Deletes a chat question for the current copilot skill.
 
-`delete_copilot_skill_chat_question() -> MaxMutationResponse `
+`delete_copilot_skill_chat_question(copilot_skill_chat_question_id: UUID) -> MaxMutationResponse `
 
 ```
 Parameters:
@@ -111,11 +111,11 @@ Examples:
 response = delete_copilot_skill_chat_question(uuid.UUID("bc8168c4-1e5b-425a-8117-22999bca360f")
 ```
 
-## create_copilot_question(nl: str, skill_id: UUID | None, hint: str | None, parameters: dict | None): CreateMaxCopilotQuestionResponse
+## create_copilot_question()
 
 Create a chat question for the current copilot skill.
 
-`create_copilot_skill_chat_question() -> CreateMaxCopilotQuestionResponse `
+`create_copilot_skill_chat_question(nl: str, skill_id: UUID | None, hint: str | None, parameters: dict | None) -> CreateMaxCopilotQuestionResponse `
 
 ```
 Parameters:
@@ -134,11 +134,11 @@ response = max.config.create_copilot_question("Sales by month", hint="here is a 
 print(response.copilot_question_id)
 ```
 
-## update_copilot_question(question: str, expected_completion_response: str): MaxMutationResponse
+## update_copilot_question()
 
 Update a chat question for the current copilot skill.
 
-`update_copilot_question() -> MaxMutationResponse `
+`update_copilot_question(question: str, expected_completion_response: str) -> MaxMutationResponse `
 
 ```
 Parameters:
@@ -157,11 +157,11 @@ response = max.config.update_copilot_question(nl="Sales by month", hint="here is
 print(response)
 ```
 
-## delete_copilot_question(copilot_question_id: UUID): MaxMutationResponse
+## delete_copilot_question()
 
 Deletes a chat question for the current copilot skill.
 
-`delete_chat_question() -> MaxMutationResponse `
+`delete_chat_question(copilot_question_id: UUID) -> MaxMutationResponse `
 
 ```
 Parameters:
