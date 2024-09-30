@@ -13,15 +13,15 @@ max_copilot_skill = max.config.get_copilot_skill()
 
 # Functions
 
-## get_copilot()
+## get_copilot(use_published_version: bool = True)
 
 Gets the copilot.  Parameters are not needed, since the Max SDK always runs in the context of a copilot.
 
-`get_copilot() -> MaxCopilot`
+`get_copilot(use_published_version: bool = True) -> MaxCopilot`
 
 ```
 Parameters:
-  None
+  use_published_version: If `True`, gets the published version of the copilot (the default).  If `False`, gets the working version of the copilot.
 
 Returns:  returns an instance of the MaxCopilot object.
 
@@ -74,7 +74,7 @@ print(response.copilot_skill_chat_question_id)
 
 Updates a chat question for the current copilot skill.
 
-`update_copilot_skill_chat_question() -> MaxMutationResponse `
+`update_copilot_skill_chat_question() -> MaxMutationResponse`
 
 ```
 Parameters:
