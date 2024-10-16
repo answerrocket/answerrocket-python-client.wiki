@@ -220,3 +220,27 @@ if response.success:
 else:
     print("Error reloading dataset: " + response.error)
 ```
+
+## update_dataset_date_range()
+
+Modifies the dataset start date and end date.
+
+`update_dataset_date_range(self, dataset_id: UUID, min_date: str, max_date: str) -> MaxMutationResponse:`
+
+```
+Parameters:
+  dataset_id: The UUID of the dataset.
+
+  min_date: The start date of the date range in ISO date time format
+
+  max_date: The end date of the date range in ISO date time format
+
+Returns:  returns a MaxMutationResponse object.
+
+Examples:
+
+dataset_id = get_dataset_id("sales")
+
+response = data.update_dataset_date_range(dataset_id, "2019-02-01T00:00:00Z", "2023-05-01T00:00:00Z")
+
+```
