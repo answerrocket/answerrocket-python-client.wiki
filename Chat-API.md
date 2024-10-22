@@ -26,6 +26,20 @@ Returns a EvaluateChatQuestionResponse object with schema:
 
 * * correct_function: a String denoting the "expected" skill/function that should have been chosen in the given entry... as determined by the LLM running the evaluation
 
+`completion(model_type: ModelType = 'COMPLETION', stream_callback: Optional[Callable] = None, **kwargs)` -- wrapper for the OpenAI chat completion API
+
+`get_chat_entry(entry_id: str) -> MaxChatEntry` accepts as input a chat entry ID and returns a MaxChatEntry object
+
+`get_chat_thread(thread_id: str) -> MaxChatThread` accepts as input a thread ID and returns a MaxChatThread object
+
+`create_new_thread(copilot_id: str) -> MaxChatThread` accepts as input a copilot ID, creates a thread under the given copilot, and returns the MaxChatThread object representing the created thread.
+
+`queue_chat_question(question: str, thread_id: str, skip_cache: bool = False, model_overrides: dict = None, indicated_skills: list[str] = None, history: list[dict] = None) -> MaxChatEntry` This queues up a question for processing. Unlike ask_question, this will not wait for the processing to complete. It will immediately return a shell entry with an id you can use to query for the results.
+
+`cancel_chat_question(self, entry_id: str) -> MaxChatEntry` This deletes the entry from its thread and attempts to abandon the question's processing if it is still ongoing.
+
+`get_user(self, user_id: str) -> MaxChatUser` This fetches a user by their ID. Admin or User Management permissions required.
+
 
 
 ## Examples
