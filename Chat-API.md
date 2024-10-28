@@ -36,11 +36,98 @@ Returns a EvaluateChatQuestionResponse object with schema:
 
 `queue_chat_question(question: str, thread_id: str, skip_cache: bool = False, model_overrides: dict = None, indicated_skills: list[str] = None, history: list[dict] = None) -> MaxChatEntry` This queues up a question for processing. Unlike ask_question, this will not wait for the processing to complete. It will immediately return a shell entry with an id you can use to query for the results.
 
-`cancel_chat_question(self, entry_id: str) -> MaxChatEntry` This deletes the entry from its thread and attempts to abandon the question's processing if it is still ongoing.
+`cancel_chat_question(entry_id: str) -> MaxChatEntry` This deletes the entry from its thread and attempts to abandon the question's processing if it is still ongoing.
 
-`get_user(self, user_id: str) -> MaxChatUser` This fetches a user by their ID. Admin or User Management permissions required.
+`get_user(user_id: str) -> MaxChatUser` This fetches a user by their ID. Admin or User Management permissions required.
 
+`get_all_chat_entries(offset: int, limit: int, filters=dict) -> list[MaxChatEntry]` Fetches all entries in the system for the specified range and filters.
+  `offset`: an integer >= 0 that specifies the start index of the search (default = 0)
+  `limit`: an integer >= 1 that specifies the number of entries to pull at once (default = 100)
+  `filters`: a dictionary representing the filters to apply to the search. 
+```
+        Example Filter after a date:
 
+        {
+            "askedDate": {
+              "dateFrom": "2024-10-25 00:00:00",
+              "dateTo": None,
+              "filterType": "date",
+              "type": "askedAfter"
+            }
+        }
+
+        Other available fields:
+
+        {
+            "askedDate": {
+              "dateFrom": "2024-10-25 00:00:00",
+              "dateTo": "2025-10-26 00:00:00",
+              "filterType": "date",
+              "type": "askedBetween"
+            },
+            "questionType": {
+              "values": [
+                "Test Runs",
+                "User Written"
+              ],
+              "filterType": "set"
+            },
+            "username": {
+              "values": ["someusername"],
+              "filterType": "set"
+            },
+            "lastName": {
+              "values": ["somelastname"],
+              "filterType": "set"
+            },
+            "firstName": {
+              "values": ["somefirstname"],
+              "filterType": "set"
+            },
+            "copilot": {
+              "values": [
+                "My Copilot"
+              ],
+              "filterType": "set"
+            },
+            "copilotSkillName": {
+              "values": [
+                "Dimension Breakout",
+                "globals test",
+                "Document Explorer",
+                "Trend Analysis"
+              ],
+              "filterType": "set"
+            },
+            "type": {
+              "values": [
+                "Positive"
+              ],
+              "filterType": "set"
+            },
+            "feedbackReviewed": {
+              "values": [
+                "Seen"
+              ],
+              "filterType": "set"
+            },
+            "adminFeedback": {
+              "values": [
+                "Negative"
+              ],
+              "filterType": "set"
+            },
+            "status": {
+              "values": [
+                "error",
+                "completed",
+                "canceled",
+                "processing"
+              ],
+              "filterType": "set"
+            }
+          }
+```
 
 ## Examples
 
