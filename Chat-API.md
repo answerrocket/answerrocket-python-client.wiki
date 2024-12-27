@@ -128,6 +128,7 @@ Returns a EvaluateChatQuestionResponse object with schema:
             }
           }
 ```
+`add_feedback(entry_id: str, feedback_type: FeedbackType, feedback_text: str = None) -> bool` This adds feedback to a chat entry. Provide the entry id you wish to add feedback to, the feedback type (`CHAT_POSITIVE` or `CHAT_NEGATIVE`), and optionally, a message to go along with the feedback.
 
 ## Examples
 
