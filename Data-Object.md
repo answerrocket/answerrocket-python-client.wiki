@@ -102,6 +102,41 @@ Fields:
   rql_script_response: The RQL script response, which includes the generated SQL
 ```
 
+## run_sql_ai()
+
+Runs a natural language question through SQL AI to generate SQL and return data results.
+
+`run_sql_ai(dataset_id: UUID, question: str, model_override: Optional[str] = None, copilot_id: Optional[UUID] = None) -> Optional[RunSqlAiResponse]`
+
+```
+Parameters:
+  dataset_id: The UUID of the dataset.
+  
+  question: The natural language question to be converted to SQL.
+  
+  model_override: Optional model override (name or id).
+  
+  copilot_id: An optional copilot UUID that broadens access to the specified dataset.
+
+Returns: returns a RunSqlAiResponse object or None if an error occurred.
+```
+
+## generate_visualization()
+
+Generates a HighchartsChart visualization based on provided data and metadata.
+
+`generate_visualization(data: Dict, column_metadata_map: Dict) -> Optional[GenerateVisualizationResponse]`
+
+```
+Parameters:
+  data: The data to be visualized, can pass directly from the data result of run_sql_ai 
+        (the service expects a 'rows' key and a 'columns' key).
+  
+  column_metadata_map: The column metadata map from the run_sql_ai response.
+
+Returns: A GenerateVisualizationResponse object or None if an error occurred.
+```
+
 ## get_dataset_id()
 
 Gets a dataset ID by dataset name.  A case-insensitive search is performed on the datasets that the user has access to.
