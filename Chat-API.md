@@ -38,6 +38,10 @@ Returns a EvaluateChatQuestionResponse object with schema:
 
 `cancel_chat_question(entry_id: str) -> MaxChatEntry` This deletes the entry from its thread and attempts to abandon the question's processing if it is still ongoing.
 
+`get_skill_memory_payload(chat_entry_id: str) -> dict` Fetches the skill memory payload for a given chat entry. Takes as input a chat entry ID and returns the skill memory payload for that entry.
+
+`set_skill_memory_payload(skill_memory_payload: dict, chat_entry_id: str = None) -> bool` Sets the skill memory payload for a given chat entry. Takes as input a JSON serializable skill memory payload and optionally a chat entry ID. If no chat entry ID is provided, it will attempt to use the one from the config. Returns True if the skill memory payload was set successfully, False otherwise.
+
 `get_user(user_id: str) -> MaxChatUser` This fetches a user by their ID. Admin or User Management permissions required.
 
 `get_all_chat_entries(offset: int, limit: int, filters=dict) -> list[MaxChatEntry]` Fetches all entries in the system for the specified range and filters.
@@ -164,5 +168,4 @@ dry_run = arc.chat.ask_question('<your_copilot_uuid>', 'Sales for 2021?', respon
 no_nlg = arc.chat.ask_question('<your_copilot_uuid>', 'Sales for 2021?', response_a.get('threadId'), dry_run_type='SKIP_SKILL_NLG')
  
 
-``` 
-
+```
